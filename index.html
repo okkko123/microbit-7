@@ -33,7 +33,7 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--green);box-s
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 .slot{border:1.5px dashed #b5d3b7;border-radius:14px;padding:14px;margin-top:12px;background:#fbfefb}
 .slot.ok{border-style:solid;border-color:var(--green);background:var(--green-l)}
-.slot h3{margin:0 0 6px;font-size:15px}
+.slot h3{margin:0 0 6px;font-size:15px;overflow:hidden}
 .slot .r{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 @media(max-width:560px){.slot .r{grid-template-columns:1fr}}
 .file{display:flex;align-items:center;gap:10px}
@@ -42,6 +42,12 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--green);box-s
 .fbtn:hover{background:var(--green-l)}
 .thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line);display:none}
 .fname{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.addbtn{margin-top:12px;background:#fff;border:1.5px dashed var(--green);color:var(--green-d);border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.addbtn:hover{background:var(--green-l)}
+.rm{background:none;border:0;color:#b42318;font-weight:700;cursor:pointer;font-size:13px;float:right}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.th{position:relative}.th img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line);display:block}
+.th button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#b42318;color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer}
 button.primary{margin-top:20px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
 button.primary:hover:not(:disabled){background:var(--green-d)}
 button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
@@ -65,8 +71,8 @@ button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
     <h2>Що потрібно зробити</h2>
     <ol class="steps">
       <li><div class="n">1</div><div><b>Відкрийте сайт з уроками</b><span><a href="https://xn--j1ahfl.xn--j1amh/7/" target="_blank" rel="noopener">Перейти до уроків 7 класу</a> — там є уроки з 1 по 16.</span></div></li>
-      <li><div class="n">2</div><div><b>Пройдіть 3 будь-які уроки</b><span>Оберіть <b>будь-які 3 уроки</b> (з 1 по 16), виконайте завдання в системі <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">micro:bit MakeCode</a> і зробіть скріншот готової програми для кожного уроку. <span class="chip">це дає максимальний бал</span></span></div></li>
-      <li><div class="n">3</div><div><b>Надішліть скріншоти тут</b><span>Внизу вкажіть прізвище, ім'я та клас, оберіть номер уроку для кожного скріншота й додайте по одному скріншоту.</span></div></li>
+      <li><div class="n">2</div><div><b>Пройдіть уроки</b><span>Оберіть уроки (з 1 по 16) і виконайте завдання в системі <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">micro:bit MakeCode</a>. Можна здати <b>1, 2 або 3</b> уроки; для максимального балу потрібно <b>3 будь-які уроки</b> <span class="chip">максимальний бал</span></span></div></li>
+      <li><div class="n">3</div><div><b>Надішліть скріншоти тут</b><span>Внизу вкажіть прізвище, ім'я та клас, оберіть урок і додайте скріншот(и) виконаного завдання. До кожного уроку можна додати <b>кілька скріншотів</b>. Потрібен щонайменше один урок.</span></div></li>
     </ol>
   </section>
 
@@ -77,7 +83,8 @@ button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
       <div><label for="cls">Клас</label><input id="cls" type="text" autocomplete="off" placeholder="7-А"></div>
     </div>
     <div id="slots"></div>
-    <div class="note">Уроки мають бути різними. Скріншот має чітко показувати вашу програму (блоки коду). Фото екрана телефоном теж підійде, якщо все добре видно.</div>
+    <button type="button" class="addbtn" id="addLes">+ Додати ще один урок</button>
+    <div class="note">Уроки мають бути різними (до 3 уроків, до 6 скріншотів на урок). Скріншот має чітко показувати вашу програму (блоки коду). Фото екрана телефоном теж підійде, якщо все добре видно.</div>
     <div class="err" id="err"></div>
     <button class="primary" id="send">Надіслати</button>
   </section>
@@ -90,15 +97,47 @@ button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
 (function(){
 var API_URL='https://script.google.com/macros/s/AKfycby1LIG0wldcvL3fe6JTv_gEoEvVBcjTsENKNeQSLLLwoaO__3xU-SvlUZyUxfUcGpDO/exec';
 var LESSONS={"1": "Повторення 6 класу", "2": "Вимірювання температури приміщення", "3": "Вимірювання рівня звуку", "4": "Створення компасу", "5": "Гра «Камінь ножиці папір»", "6": "Гра «Магічна куля»", "7": "Створення гральних кубиків", "8": "Гра «Що мені зараз робити?»", "9": "Гра «Орел чи решка?»", "10": "Гра «Frustration»", "11": "Проєкт «Азбука Морзе»", "12": "Гра «Секретні відповіді»", "13": "Гра «Хто швидше?»", "14": "Гра «Марко Поло»", "15": "Проєкт «Секундомір»", "16": "Проєкт «Математичний тест»"};
-var MAXSIDE=1400, QUALITY=0.82;
-var slotsEl=document.getElementById('slots'), data=[null,null,null];
-
-function opts(){var s='<option value="">— оберіть урок —</option>';for(var k in LESSONS)s+='<option value="'+k+'">Урок '+k+'. '+LESSONS[k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>';return s}
-for(var i=0;i<3;i++){
-  var d=document.createElement('div');d.className='slot';d.id='slot'+i;
-  d.innerHTML='<h3>Скріншот '+(i+1)+' із 3</h3><div class="r"><div><label>Урок</label><select id="les'+i+'">'+opts()+'</select></div>'+
-   '<div><label>Скріншот</label><div class="file"><label class="fbtn" for="f'+i+'" style="margin:0">Обрати файл</label><input id="f'+i+'" type="file" accept="image/*"><img class="thumb" id="t'+i+'" alt=""><span class="fname" id="n'+i+'">не обрано</span></div></div></div>';
+var MAXSIDE=1400, QUALITY=0.82, MAXLES=3, MAXIMG=6;
+var slotsEl=document.getElementById('slots'), addBtn=document.getElementById('addLes');
+var slots=[]; // {id, imgs:[dataurl]}
+var uid=0;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function opts(){var s='<option value="">— оберіть урок —</option>';for(var k in LESSONS)s+='<option value="'+k+'">Урок '+k+'. '+esc(LESSONS[k])+'</option>';return s}
+function err(m){document.getElementById('err').textContent=m}
+function addSlot(){
+  if(slots.length>=MAXLES)return;
+  var id=uid++;slots.push({id:id,imgs:[]});
+  var d=document.createElement('div');d.className='slot';d.id='slot'+id;
+  d.innerHTML='<h3><span class="num"></span><button type="button" class="rm" data-id="'+id+'">Прибрати урок</button></h3>'+
+   '<div class="r"><div><label>Урок</label><select id="les'+id+'">'+opts()+'</select></div>'+
+   '<div><label>Скріншоти (можна кілька)</label><div class="file"><label class="fbtn" for="f'+id+'" style="margin:0">Додати файли</label><input id="f'+id+'" type="file" accept="image/*" multiple><span class="fname" id="n'+id+'">не обрано</span></div></div></div>'+
+   '<div class="thumbs" id="th'+id+'"></div>';
   slotsEl.appendChild(d);
+  document.getElementById('f'+id).addEventListener('change',function(e){onFiles(id,e)});
+  d.querySelector('.rm').addEventListener('click',function(){removeSlot(id)});
+  refresh();
+}
+function removeSlot(id){
+  slots=slots.filter(function(s){return s.id!==id});
+  var el=document.getElementById('slot'+id);if(el)el.remove();refresh();
+}
+function slotOf(id){for(var i=0;i<slots.length;i++)if(slots[i].id===id)return slots[i]}
+function refresh(){
+  slots.forEach(function(s,i){
+    var el=document.getElementById('slot'+s.id);
+    el.querySelector('.num').textContent='Урок '+(i+1)+' із '+MAXLES+(i===0?' (обов\'язково)':'');
+    el.querySelector('.rm').style.display=slots.length>1?'':'none';
+    el.classList.toggle('ok',s.imgs.length>0);
+    document.getElementById('n'+s.id).textContent=s.imgs.length?('додано: '+s.imgs.length):'не обрано';
+    var th=document.getElementById('th'+s.id);th.innerHTML='';
+    s.imgs.forEach(function(u,j){
+      var w=document.createElement('div');w.className='th';
+      w.innerHTML='<img alt=""><button type="button" title="Видалити">×</button>';
+      w.querySelector('img').src=u;
+      w.querySelector('button').addEventListener('click',function(){s.imgs.splice(j,1);refresh()});
+      th.appendChild(w)});
+  });
+  addBtn.style.display=slots.length>=MAXLES?'none':'';
 }
 function shrink(file){return new Promise(function(res,rej){
   var url=URL.createObjectURL(file),img=new Image();
@@ -108,24 +147,34 @@ function shrink(file){return new Promise(function(res,rej){
     URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',QUALITY))};
   img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad'))};
   img.src=url})}
-[0,1,2].forEach(function(i){
-  document.getElementById('f'+i).addEventListener('change',function(e){
-    var f=e.target.files[0];if(!f)return;
-    if(!/^image\//.test(f.type)){err('Потрібен файл-зображення (PNG або JPG).');e.target.value='';return}
-    shrink(f).then(function(u){data[i]=u;var t=document.getElementById('t'+i);t.src=u;t.style.display='block';
-      document.getElementById('n'+i).textContent=f.name;document.getElementById('slot'+i).classList.add('ok');err('')})
-    .catch(function(){err('Не вдалося прочитати зображення. Спробуйте інший файл.')})})});
-function err(m){document.getElementById('err').textContent=m}
+function onFiles(id,e){
+  var s=slotOf(id),files=Array.prototype.slice.call(e.target.files);e.target.value='';
+  if(!s||!files.length)return;
+  var bad=files.filter(function(f){return !/^image\//.test(f.type)}).length;
+  files=files.filter(function(f){return /^image\//.test(f.type)});
+  var room=MAXIMG-s.imgs.length,over=files.length>room;files=files.slice(0,Math.max(room,0));
+  Promise.all(files.map(function(f){return shrink(f).catch(function(){return null})})).then(function(r){
+    var okc=0;r.forEach(function(u){if(u){s.imgs.push(u);okc++}});refresh();
+    if(bad)err('Потрібні файли-зображення (PNG або JPG).');
+    else if(over)err('На один урок можна додати не більше '+MAXIMG+' скріншотів.');
+    else if(okc<r.length)err('Деякі зображення не вдалося прочитати. Спробуйте інші файли.');
+    else err('')})}
 function show(id){['formCard','how','busy','done'].forEach(function(x){document.getElementById(x).classList.add('hidden')});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+addBtn.addEventListener('click',addSlot);
+addSlot();
 document.getElementById('send').addEventListener('click',function(){
   var name=document.getElementById('name').value.trim().replace(/\s+/g,' '),cls=document.getElementById('cls').value.trim();
   if(name.length<3||name.indexOf(' ')<0)return err('Введіть прізвище та ім\'я повністю.');
   if(!cls)return err('Вкажіть клас.');
-  var les=[0,1,2].map(function(i){return document.getElementById('les'+i).value});
-  for(var i=0;i<3;i++){if(!les[i])return err('Оберіть урок для скріншота '+(i+1)+'.');if(!data[i])return err('Додайте скріншот '+(i+1)+'.')}
-  if(les[0]===les[1]||les[0]===les[2]||les[1]===les[2])return err('Оберіть три різні уроки.');
+  var les=[];
+  for(var i=0;i<slots.length;i++){
+    var v=document.getElementById('les'+slots[i].id).value;
+    if(!v)return err('Оберіть урок '+(i+1)+'.');
+    if(!slots[i].imgs.length)return err('Додайте хоча б один скріншот до уроку '+(i+1)+'.');
+    if(les.indexOf(v)>=0)return err('Уроки мають бути різними.');
+    les.push(v)}
   err('');show('busy');
-  var body=JSON.stringify({grade:7,name:name,cls:cls,lessons:les.map(Number),titles:les.map(function(k){return LESSONS[k]}),images:data});
+  var body=JSON.stringify({grade:7,name:name,cls:cls,lessons:les.map(Number),titles:les.map(function(k){return LESSONS[k]}),images:slots.map(function(s){return s.imgs})});
   fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
    .then(function(r){return r.json()}).then(function(j){
      if(j&&j.ok){show('done')}else{show('how');document.getElementById('formCard').classList.remove('hidden');err('Помилка: '+((j&&j.error)||'спробуйте ще раз'))}})
