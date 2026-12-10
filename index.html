@@ -64,9 +64,9 @@ button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
   <section class="card" id="how">
     <h2>Що потрібно зробити</h2>
     <ol class="steps">
-      <li><div class="n">1</div><div><b>Відкрий сайт з уроками</b><span><a href="https://xn--j1ahfl.xn--j1amh/7/" target="_blank" rel="noopener">Перейти до уроків 7 класу</a> — там є уроки з 1 по 16.</span></div></li>
-      <li><div class="n">2</div><div><b>Пройди 3 будь-які уроки</b><span>Обери <b>будь-які 3 уроки</b> (з 1 по 16), виконай завдання в системі <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">micro:bit MakeCode</a> і зроби скріншот готової програми для кожного уроку. <span class="chip">це дає максимальний бал</span></span></div></li>
-      <li><div class="n">3</div><div><b>Надішли скріншоти тут</b><span>Внизу вкажи прізвище, ім'я та клас, обери номер уроку для кожного скріншота й додай по одному скріншоту.</span></div></li>
+      <li><div class="n">1</div><div><b>Відкрийте сайт з уроками</b><span><a href="https://xn--j1ahfl.xn--j1amh/7/" target="_blank" rel="noopener">Перейти до уроків 7 класу</a> — там є уроки з 1 по 16.</span></div></li>
+      <li><div class="n">2</div><div><b>Пройдіть 3 будь-які уроки</b><span>Оберіть <b>будь-які 3 уроки</b> (з 1 по 16), виконайте завдання в системі <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">micro:bit MakeCode</a> і зробіть скріншот готової програми для кожного уроку. <span class="chip">це дає максимальний бал</span></span></div></li>
+      <li><div class="n">3</div><div><b>Надішліть скріншоти тут</b><span>Внизу вкажіть прізвище, ім'я та клас, оберіть номер уроку для кожного скріншота й додайте по одному скріншоту.</span></div></li>
     </ol>
   </section>
 
@@ -77,7 +77,7 @@ button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
       <div><label for="cls">Клас</label><input id="cls" type="text" autocomplete="off" placeholder="7-А"></div>
     </div>
     <div id="slots"></div>
-    <div class="note">Уроки мають бути різними. Скріншот має чітко показувати твою програму (блоки коду). Фото екрана телефоном теж підійде, якщо все добре видно.</div>
+    <div class="note">Уроки мають бути різними. Скріншот має чітко показувати вашу програму (блоки коду). Фото екрана телефоном теж підійде, якщо все добре видно.</div>
     <div class="err" id="err"></div>
     <button class="primary" id="send">Надіслати</button>
   </section>
@@ -93,7 +93,7 @@ var LESSONS={"1": "Повторення 6 класу", "2": "Вимірюван�
 var MAXSIDE=1400, QUALITY=0.82;
 var slotsEl=document.getElementById('slots'), data=[null,null,null];
 
-function opts(){var s='<option value="">— обери урок —</option>';for(var k in LESSONS)s+='<option value="'+k+'">Урок '+k+'. '+LESSONS[k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>';return s}
+function opts(){var s='<option value="">— оберіть урок —</option>';for(var k in LESSONS)s+='<option value="'+k+'">Урок '+k+'. '+LESSONS[k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>';return s}
 for(var i=0;i<3;i++){
   var d=document.createElement('div');d.className='slot';d.id='slot'+i;
   d.innerHTML='<h3>Скріншот '+(i+1)+' із 3</h3><div class="r"><div><label>Урок</label><select id="les'+i+'">'+opts()+'</select></div>'+
