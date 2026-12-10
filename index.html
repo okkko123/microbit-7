@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Micro:bit, 7 клас: здати роботу</title>
+<style>
+:root{--bg:#eef5ee;--line:#d3e5d3;--ink:#12302b;--muted:#5d7a6f;--green:#2e7d32;--green-d:#1f5e23;--green-l:#e6f3e6;--warn:#b45309;--warn-bg:#fff6e5}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#f4fbf4 0%,#e3eee3 100%);display:flex;justify-content:center;padding:22px 14px 40px;line-height:1.45}
+.wrap{width:100%;max-width:820px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.badge{width:46px;height:46px;border-radius:12px;background:#dcecdc;display:grid;place-items:center;flex:none}
+.badge svg{width:24px;height:24px}
+.head small{display:block;font-weight:700;color:var(--green-d);font-size:13px}
+.head h1{margin:0;font-size:21px;line-height:1.2}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(30,90,40,.06);margin-bottom:16px}
+.hidden{display:none!important}
+h2{margin:0 0 14px;font-size:17px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .n{flex:none;width:32px;height:32px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps li>div>b{display:block}
+.steps li>div>span{display:block;color:#27483f;font-size:15px}
+.steps a{color:var(--green-d);font-weight:700}
+.chip{display:inline-block;background:var(--green-l);border:1px solid var(--line);color:var(--green-d);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+input[type=text],select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,50,.15)}
+.row{display:grid;grid-template-columns:1fr 130px;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.slot{border:1.5px dashed #b5d3b7;border-radius:14px;padding:14px;margin-top:12px;background:#fbfefb}
+.slot.ok{border-style:solid;border-color:var(--green);background:var(--green-l)}
+.slot h3{margin:0 0 6px;font-size:15px}
+.slot .r{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+@media(max-width:560px){.slot .r{grid-template-columns:1fr}}
+.file{display:flex;align-items:center;gap:10px}
+.file input{display:none}
+.fbtn{display:inline-block;background:#fff;border:1.5px solid var(--green);color:var(--green-d);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:15px}
+.fbtn:hover{background:var(--green-l)}
+.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line);display:none}
+.fname{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+button.primary{margin-top:20px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
+button.primary:hover:not(:disabled){background:var(--green-d)}
+button.primary:disabled{background:#a9c5ab;cursor:not-allowed}
+.err{color:#b42318;font-size:14px;margin-top:10px;min-height:18px}
+.note{background:var(--warn-bg);border:1px solid #f3d9a4;color:#7a4a08;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px}
+.center{text-align:center;padding:30px 10px}
+.center h2{margin:10px 0 6px;font-size:22px}
+.center p{color:var(--muted);margin:4px 0}
+.spin{width:36px;height:36px;border:4px solid #cfe3cf;border-top-color:var(--green);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 14px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/></svg></div>
+    <div><small>7 клас · Робототехніка</small><h1>Сімейна форма: здача завдань micro:bit</h1></div>
+  </div>
+
+  <section class="card" id="how">
+    <h2>Що потрібно зробити</h2>
+    <ol class="steps">
+      <li><div class="n">1</div><div><b>Відкрий сайт з уроками</b><span><a href="https://xn--j1ahfl.xn--j1amh/7/" target="_blank" rel="noopener">Перейти до уроків 7 класу</a> — там є уроки з 1 по 16.</span></div></li>
+      <li><div class="n">2</div><div><b>Пройди 3 будь-які уроки</b><span>Обери <b>будь-які 3 уроки</b> (з 1 по 16), виконай завдання в системі <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">micro:bit MakeCode</a> і зроби скріншот готової програми для кожного уроку. <span class="chip">це дає максимальний бал</span></span></div></li>
+      <li><div class="n">3</div><div><b>Надішли скріншоти тут</b><span>Внизу вкажи прізвище, ім'я та клас, обери номер уроку для кожного скріншота й додай по одному скріншоту.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2>Надіслати роботу</h2>
+    <div class="row">
+      <div><label for="name">Прізвище та ім'я</label><input id="name" type="text" autocomplete="off" placeholder="Наприклад: Шевченко Тарас"></div>
+      <div><label for="cls">Клас</label><input id="cls" type="text" autocomplete="off" placeholder="7-А"></div>
+    </div>
+    <div id="slots"></div>
+    <div class="note">Уроки мають бути різними. Скріншот має чітко показувати твою програму (блоки коду). Фото екрана телефоном теж підійде, якщо все добре видно.</div>
+    <div class="err" id="err"></div>
+    <button class="primary" id="send">Надіслати</button>
+  </section>
+
+  <section class="card center hidden" id="busy"><div class="spin"></div><h2>Надсилаємо…</h2><p>Не закривайте сторінку, це може тривати до хвилини.</p></section>
+  <section class="card center hidden" id="done"><div style="font-size:46px">✅</div><h2>Дякуємо, роботу надіслано!</h2><p>Вчитель перевірить скріншоти й повідомить оцінку.</p></section>
+</div>
+
+<script>
+(function(){
+var API_URL='https://script.google.com/macros/s/AKfycby1LIG0wldcvL3fe6JTv_gEoEvVBcjTsENKNeQSLLLwoaO__3xU-SvlUZyUxfUcGpDO/exec';
+var LESSONS={"1": "Повторення 6 класу", "2": "Вимірювання температури приміщення", "3": "Вимірювання рівня звуку", "4": "Створення компасу", "5": "Гра «Камінь ножиці папір»", "6": "Гра «Магічна куля»", "7": "Створення гральних кубиків", "8": "Гра «Що мені зараз робити?»", "9": "Гра «Орел чи решка?»", "10": "Гра «Frustration»", "11": "Проєкт «Азбука Морзе»", "12": "Гра «Секретні відповіді»", "13": "Гра «Хто швидше?»", "14": "Гра «Марко Поло»", "15": "Проєкт «Секундомір»", "16": "Проєкт «Математичний тест»"};
+var MAXSIDE=1400, QUALITY=0.82;
+var slotsEl=document.getElementById('slots'), data=[null,null,null];
+
+function opts(){var s='<option value="">— обери урок —</option>';for(var k in LESSONS)s+='<option value="'+k+'">Урок '+k+'. '+LESSONS[k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>';return s}
+for(var i=0;i<3;i++){
+  var d=document.createElement('div');d.className='slot';d.id='slot'+i;
+  d.innerHTML='<h3>Скріншот '+(i+1)+' із 3</h3><div class="r"><div><label>Урок</label><select id="les'+i+'">'+opts()+'</select></div>'+
+   '<div><label>Скріншот</label><div class="file"><label class="fbtn" for="f'+i+'" style="margin:0">Обрати файл</label><input id="f'+i+'" type="file" accept="image/*"><img class="thumb" id="t'+i+'" alt=""><span class="fname" id="n'+i+'">не обрано</span></div></div></div>';
+  slotsEl.appendChild(d);
+}
+function shrink(file){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,MAXSIDE/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',QUALITY))};
+  img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad'))};
+  img.src=url})}
+[0,1,2].forEach(function(i){
+  document.getElementById('f'+i).addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    if(!/^image\//.test(f.type)){err('Потрібен файл-зображення (PNG або JPG).');e.target.value='';return}
+    shrink(f).then(function(u){data[i]=u;var t=document.getElementById('t'+i);t.src=u;t.style.display='block';
+      document.getElementById('n'+i).textContent=f.name;document.getElementById('slot'+i).classList.add('ok');err('')})
+    .catch(function(){err('Не вдалося прочитати зображення. Спробуйте інший файл.')})})});
+function err(m){document.getElementById('err').textContent=m}
+function show(id){['formCard','how','busy','done'].forEach(function(x){document.getElementById(x).classList.add('hidden')});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+document.getElementById('send').addEventListener('click',function(){
+  var name=document.getElementById('name').value.trim().replace(/\s+/g,' '),cls=document.getElementById('cls').value.trim();
+  if(name.length<3||name.indexOf(' ')<0)return err('Введіть прізвище та ім\'я повністю.');
+  if(!cls)return err('Вкажіть клас.');
+  var les=[0,1,2].map(function(i){return document.getElementById('les'+i).value});
+  for(var i=0;i<3;i++){if(!les[i])return err('Оберіть урок для скріншота '+(i+1)+'.');if(!data[i])return err('Додайте скріншот '+(i+1)+'.')}
+  if(les[0]===les[1]||les[0]===les[2]||les[1]===les[2])return err('Оберіть три різні уроки.');
+  err('');show('busy');
+  var body=JSON.stringify({grade:7,name:name,cls:cls,lessons:les.map(Number),titles:les.map(function(k){return LESSONS[k]}),images:data});
+  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+   .then(function(r){return r.json()}).then(function(j){
+     if(j&&j.ok){show('done')}else{show('how');document.getElementById('formCard').classList.remove('hidden');err('Помилка: '+((j&&j.error)||'спробуйте ще раз'))}})
+   .catch(function(){show('how');document.getElementById('formCard').classList.remove('hidden');err('Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.')});
+});
+})();
+</script>
+</body>
+</html>
